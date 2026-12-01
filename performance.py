@@ -15,7 +15,6 @@ from graph import dijkstra
 from route_planner import nearest_neighbour
 
 
-# Project directories
 BASE_DIR = Path(__file__).resolve().parent
 DATASET_DIR = BASE_DIR / "datasets"
 RESULTS_DIR = BASE_DIR / "results"
@@ -24,14 +23,12 @@ DATASET_DIR.mkdir(exist_ok=True)
 RESULTS_DIR.mkdir(exist_ok=True)
 
 
-# Benchmark configuration
 SIZES = [10, 50, 100, 500, 1000]
 REPEATS = 5
 SEED = 42
 KNAPSACK_CAPACITY = 100
 
 
-# Chart colours
 COLORS = {
     "Merge Sort": "#3b82f6",
     "0/1 Knapsack": "#ff7043",
@@ -71,14 +68,13 @@ def generate_graph(n, rng):
 
     graph = {node: {} for node in nodes}
 
-    # Connect consecutive nodes to guarantee connectivity
+
     for i in range(len(nodes) - 1):
         weight = rng.randint(1, 20)
 
         graph[nodes[i]][nodes[i + 1]] = weight
         graph[nodes[i + 1]][nodes[i]] = weight
 
-    # Add additional sparse connections
     for i in range(len(nodes)):
         for j in range(i + 2, len(nodes)):
             if rng.random() < 0.003:
@@ -124,7 +120,7 @@ def run_performance_tests():
 
         rng = random.Random(SEED + size)
 
-        # Generate inputs
+
         parcels = generate_parcels(size, rng)
         graph = generate_graph(size, rng)
 
@@ -132,7 +128,7 @@ def run_performance_tests():
             f"N{i}" for i in range(1, size + 1)
         ]
 
-        # 1. Merge Sort
+
         sorting_time = measure_time(
             lambda p=parcels: sort_parcels(p.copy())
         )
@@ -143,7 +139,7 @@ def run_performance_tests():
             "Runtime (seconds)": sorting_time
         })
 
-        # 2. 0/1 Knapsack
+
         knapsack_time = measure_time(
             lambda p=parcels: knapsack(p, KNAPSACK_CAPACITY)
         )
@@ -154,7 +150,7 @@ def run_performance_tests():
             "Runtime (seconds)": knapsack_time
         })
 
-        # 3. Dijkstra
+
         dijkstra_time = measure_time(
             lambda g=graph: dijkstra(g, "W")
         )
@@ -165,7 +161,7 @@ def run_performance_tests():
             "Runtime (seconds)": dijkstra_time
         })
 
-        # 4. Nearest Neighbour TSP
+
         tsp_time = measure_time(
             lambda g=graph, d=destinations: nearest_neighbour(
                 g, "W", d
@@ -214,7 +210,7 @@ def generate_runtime_chart(results):
 
     algorithms = list(COLORS.keys())
 
-    # Preserve the previous chart before replacing it
+
     chart_path = RESULTS_DIR / "runtime_chart.png"
 
     if chart_path.exists():
@@ -277,13 +273,13 @@ def main():
     print("Using generated benchmark inputs.")
     print("Existing parcel datasets will not be modified.")
 
-    # Execute benchmarks
+
     results = run_performance_tests()
 
-    # Save CSV results
+
     save_results(results)
 
-    # Generate comparison chart
+
     generate_runtime_chart(results)
 
     print("\n========== PERFORMANCE TESTING COMPLETED ==========")
