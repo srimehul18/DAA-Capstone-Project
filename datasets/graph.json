@@ -1,0 +1,36 @@
+{
+    "W": {
+        "Dwarka": 4,
+        "Uttam Nagar": 2
+    },
+    "Dwarka": {
+        "W": 4,
+        "Uttam Nagar": 1,
+        "Rohini": 5
+    },
+    "Uttam Nagar": {
+        "W": 2,
+        "Dwarka": 1,
+        "Rohini": 8,
+        "Hauz Khas": 7
+    },
+    "Rohini": {
+        "Dwarka": 5,
+        "Uttam Nagar": 8,
+        "Hauz Khas": 2,
+        "Arjan Garh": 6,
+        "Bawana": 10.0
+    },
+    "Hauz Khas": {
+        "Uttam Nagar": 7,
+        "Rohini": 2,
+        "Arjan Garh": 3
+    },
+    "Arjan Garh": {
+        "Rohini": 6,
+        "Hauz Khas": 3
+    },
+    "Bawana": {
+        "Rohini": 10.0
+    }
+}

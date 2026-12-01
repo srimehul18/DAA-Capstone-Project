@@ -5,7 +5,7 @@
         "destination": "Dwarka",
         "weight": 5,
         "priority": 1,
-        "deadline": 10,
+        "deadline": "10",
         "value": 80
     },
     {
@@ -14,7 +14,7 @@
         "destination": "Uttam Nagar",
         "weight": 3,
         "priority": 2,
-        "deadline": 15,
+        "deadline": "15",
         "value": 60
     },
     {
@@ -23,7 +23,7 @@
         "destination": "Rohini",
         "weight": 7,
         "priority": 1,
-        "deadline": 8,
+        "deadline": "8",
         "value": 100
     },
     {
@@ -32,7 +32,7 @@
         "destination": "Hauz Khas",
         "weight": 4,
         "priority": 3,
-        "deadline": 20,
+        "deadline": "20",
         "value": 40
     },
     {
@@ -41,7 +41,25 @@
         "destination": "Arjan Garh",
         "weight": 2,
         "priority": 2,
-        "deadline": 12,
+        "deadline": "12",
         "value": 50
+    },
+    {
+        "parcel_id": "P107",
+        "name": "Farukh",
+        "destination": "Hauz Khas",
+        "priority": 2,
+        "deadline": "4",
+        "weight": 2,
+        "value": 120
+    },
+    {
+        "parcel_id": "P108",
+        "name": "Pulkit",
+        "destination": "Bawana",
+        "priority": 1,
+        "deadline": "3",
+        "weight": 6,
+        "value": 200
     }
 ]
